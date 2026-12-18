@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M.ESNO — Grille tarifaire</title>
+<style>
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal}
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal}
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-latin-600-normal.woff2) format("woff2");font-weight:600;font-style:normal}
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic}
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic}
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-latin-600-italic.woff2) format("woff2");font-weight:600;font-style:italic}
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin-600-normal.woff2) format("woff2");font-weight:600}
+
+:root{
+  --cream:#f4f0e9;
+  --ink:#1b2020;
+  --bronze:#a3804f;
+  --muted:rgba(27,32,32,.62);
+  --line:rgba(27,32,32,.16);
+  --serif:"Playfair Display",Georgia,serif;
+  --sans:"DM Sans",Helvetica,Arial,sans-serif;
+}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#cfc9bf;font-family:var(--sans);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:10mm 0}
+img{display:block;width:100%;height:100%;object-fit:cover}
+p,h1,h2,ul,ol{margin:0}
+i{font-style:italic}
+
+.page{width:210mm;height:297mm;margin:0 auto 10mm;position:relative;overflow:hidden;background:var(--cream);box-shadow:0 2mm 8mm rgba(0,0,0,.12);break-after:page;page-break-after:always}
+.page:last-child{margin-bottom:0}
+@media print{body{background:none;padding:0}.page{margin:0;box-shadow:none}}
+
+.kicker{font:600 6.6pt/1 var(--sans);letter-spacing:.24em;text-transform:uppercase}
+.logo,.foot-logo{font-family:var(--serif);font-weight:600;letter-spacing:.12em}
+
+/* ---------- pied de page ---------- */
+.foot{position:absolute;left:14mm;right:14mm;bottom:9mm;display:flex;justify-content:space-between;align-items:center;padding-top:3.2mm;border-top:.25mm solid var(--line);font:500 6.2pt/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.foot .foot-logo{font-size:8pt;letter-spacing:.14em;color:var(--ink)}
+.foot.light{border-color:rgba(244,240,233,.2);color:rgba(244,240,233,.55)}
+.foot.light .foot-logo{color:var(--cream)}
+
+/* ---------- couverture ---------- */
+.cover-top{position:absolute;top:12mm;left:14mm;right:14mm;display:flex;justify-content:space-between;align-items:baseline}
+.cover-top .logo{font-size:17pt}
+.cover-top .kicker{color:var(--muted)}
+.cover-photo{position:absolute;top:26mm;left:14mm;right:14mm;height:150mm;overflow:hidden}
+.cover-photo img{object-position:50% 38%}
+.cover-body{position:absolute;top:188mm;left:14mm;right:14mm;display:grid;grid-template-columns:1fr 68mm;gap:12mm}
+.cover-title .kicker{color:var(--bronze);margin-bottom:6mm}
+.cover h1{font:500 50pt/.98 var(--serif);letter-spacing:-.01em}
+.cover h1 i{font-weight:400}
+.cover .lead{margin-top:7mm;max-width:88mm;font-size:9.2pt;line-height:1.65;color:var(--muted)}
+.toc{list-style:none;padding:0;border-top:.25mm solid var(--line);margin-top:1mm}
+.toc li{display:grid;grid-template-columns:9mm 1fr auto;align-items:baseline;padding:2.55mm 0;border-bottom:.25mm solid var(--line)}
+.toc b{font:600 6.4pt/1 var(--sans);letter-spacing:.12em;color:var(--bronze)}
+.toc span{font:500 11pt/1 var(--serif)}
+.toc em{font:500 6.4pt/1 var(--sans);font-style:normal;letter-spacing:.12em;color:var(--muted)}
+.cover-foot{position:absolute;left:14mm;right:14mm;bottom:9mm;font:italic 400 9pt/1 var(--serif);color:var(--muted);text-align:left}
+
+/* ---------- récapitulatif ---------- */
+.recap-head{position:absolute;top:20mm;left:14mm;right:14mm}
+.recap-head .kicker{color:var(--bronze);margin-bottom:6mm}
+.recap h2,.univers h2,.contact h2{font:500 34pt/1.02 var(--serif);letter-spacing:-.005em}
+.recap h2 i,.univers h2 i,.contact h2 i{font-weight:400}
+.recap-table{position:absolute;top:76mm;left:14mm;width:182mm;border-collapse:collapse}
+.recap-table thead th{font:600 6.6pt/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-align:right;padding:5mm 5mm 4mm;vertical-align:bottom}
+.recap-table thead th span{display:block;font:italic 500 13pt/1 var(--serif);letter-spacing:0;margin-bottom:2.5mm;color:var(--bronze)}
+.recap-table thead th small{font:500 6pt/1 var(--sans);letter-spacing:.16em;color:var(--muted)}
+.recap-table thead th:first-child{width:72mm}
+.recap-table tbody th{text-align:left;font:500 13.5pt/1 var(--serif);padding:0;height:16.5mm}
+.recap-table tbody th b{display:inline-block;width:10mm;font:600 6.4pt/1 var(--sans);letter-spacing:.12em;color:var(--bronze);vertical-align:middle}
+.recap-table td{text-align:right;font:500 12pt/1 var(--sans);font-variant-numeric:tabular-nums;padding:0 5mm;white-space:nowrap}
+.recap-table td small{display:inline-block;margin-left:1.6mm;font:600 5.6pt/1 var(--sans);letter-spacing:.16em;color:var(--muted)}
+.recap-table tbody tr{border-bottom:.25mm solid var(--line)}
+.recap-table tbody tr:first-child{border-top:.25mm solid var(--ink)}
+.recap-table .c1{background:var(--ink);color:var(--cream)}
+.recap-table thead .c1 span{color:var(--bronze)}
+.recap-table td.c1 small{color:rgba(244,240,233,.55)}
+.recap-table tbody tr:not(:last-child) td.c1{border-bottom:.25mm solid rgba(244,240,233,.12)}
+.recap-notes{position:absolute;left:14mm;right:14mm;top:236mm;display:grid;grid-template-columns:repeat(3,1fr);gap:8mm}
+.recap-notes p{font-size:7.6pt;line-height:1.6;color:var(--muted);padding-top:3mm;border-top:.25mm solid var(--line)}
+.recap-notes b{color:var(--ink);font-weight:600}
+
+/* ---------- pages univers ---------- */
+.u-top{position:absolute;top:0;left:0;right:0;height:148mm;display:grid;grid-template-columns:98.7mm 1fr}
+.u-photo{height:148mm;overflow:hidden}
+.u-head{position:relative;padding:16mm 14mm 12mm 12mm;display:flex;flex-direction:column;justify-content:flex-end}
+.u-num{position:absolute;top:10mm;right:14mm;font:italic 400 64pt/1 var(--serif);color:var(--bronze);opacity:.9}
+.u-head .kicker{color:var(--muted);margin-bottom:6mm}
+.univers h2{font-size:33pt}
+.tagline{margin-top:6mm;font:italic 400 11pt/1.45 var(--serif);color:var(--muted)}
+.tagline i{font-style:italic;color:var(--ink)}
+
+.cards{position:absolute;top:160mm;left:14mm;right:14mm;height:104mm;display:grid;grid-template-columns:repeat(3,1fr);gap:4.5mm}
+.card{border:.25mm solid var(--line);padding:7mm 6mm 6mm;display:flex;flex-direction:column;background:rgba(255,255,255,.28)}
+.card .tier{display:flex;align-items:baseline;gap:2.4mm;font:600 6.8pt/1 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.card .num{font:italic 500 10pt/1 var(--serif);letter-spacing:0;color:var(--bronze)}
+.card .price{margin-top:6mm;font:500 24pt/1 var(--serif);font-variant-numeric:lining-nums;letter-spacing:-.005em;white-space:nowrap}
+.card .cur{display:block;margin-top:2.2mm;font:600 6pt/1 var(--sans);letter-spacing:.24em;color:var(--muted)}
+.card ul{list-style:none;padding:5mm 0 0;margin-top:5mm;border-top:.25mm solid var(--line)}
+.card li{position:relative;padding-left:4.2mm;font-size:8.4pt;line-height:1.35;margin-bottom:2.5mm}
+.card li::before{content:"";position:absolute;left:0;top:1.55mm;width:1.4mm;height:1.4mm;background:var(--bronze);transform:rotate(45deg)}
+.card.dark{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.card.dark .cur{color:rgba(244,240,233,.55)}
+.card.dark ul{border-color:rgba(244,240,233,.18)}
+
+.extra{position:absolute;left:14mm;right:14mm;top:268.5mm;font:500 7.6pt/1 var(--sans);letter-spacing:.06em;color:var(--ink);display:flex;align-items:center;gap:2.4mm}
+.extra span{font:500 11pt/1 var(--serif);color:var(--bronze)}
+
+/* ---------- réservation ---------- */
+.contact{background:var(--ink);color:var(--cream)}
+.contact-photo{position:absolute;top:0;left:0;right:0;height:150mm;overflow:hidden}
+.contact-photo img{object-position:50% 24%}
+.contact-body{position:absolute;top:166mm;left:14mm;right:14mm}
+.contact-body .kicker{color:var(--bronze);margin-bottom:6mm}
+.contact h2{font-size:32pt}
+.contact-text{margin-top:6mm;max-width:118mm;font-size:9.2pt;line-height:1.7;color:rgba(244,240,233,.7)}
+.contact-lines{margin-top:9mm;display:grid;grid-template-columns:1fr 1fr;gap:8mm}
+.contact-lines p{padding-top:3.5mm;border-top:.25mm solid rgba(244,240,233,.22)}
+.contact-lines span{display:block;font:600 6.4pt/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:rgba(244,240,233,.55);margin-bottom:3mm}
+.contact-lines b{font:500 15pt/1.2 var(--serif)}
+
+/* photo secondaire (anniversaire enfant) */
+.has-inset .u-num{right:auto;left:12mm}
+.u-inset{position:absolute;top:14mm;right:14mm;width:44mm;height:60mm;overflow:hidden}
+
+/* variante photo paysage pleine largeur (famille) */
+.univers.wide .u-top{height:176mm;grid-template-columns:1fr;grid-template-rows:128mm 1fr}
+.wide .u-photo{height:128mm}
+.wide .u-head{padding:10mm 14mm 0;flex-direction:row;justify-content:space-between;align-items:flex-end}
+.wide h2 br{display:none}
+.wide .tagline{margin-top:4mm}
+.wide .u-num{order:2;position:static;font-size:50pt;line-height:.9}
+.wide .cards{top:184mm;height:84mm}
+
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <header class="cover-top"><span class="logo">M.ESNO</span><span class="kicker">Photographie · Libreville, Gabon</span></header>
+  <div class="cover-photo"><img src="photos/duo.jpg" alt=""></div>
+  <div class="cover-body">
+    <div class="cover-title">
+      <p class="kicker">Séances photo</p>
+      <h1>Grille<br><i>tarifaire.</i></h1>
+      <p class="lead">Sept univers, trois formules pour chacun. Choisissez l’expérience qui vous ressemble.</p>
+    </div>
+    <ol class="toc"><li><b>01</b><span>Anniversaire femme</span><em>03</em></li><li><b>02</b><span>Anniversaire homme</span><em>04</em></li><li><b>03</b><span>Anniversaire enfant</span><em>05</em></li><li><b>04</b><span>Solo</span><em>06</em></li><li><b>05</b><span>Couple</span><em>07</em></li><li><b>06</b><span>Grossesse</span><em>08</em></li><li><b>07</b><span>Famille</span><em>09</em></li></ol>
+  </div>
+  <footer class="cover-foot"><span>L’émotion, dans chaque image.</span></footer>
+</section>
+<section class="page recap">
+  <div class="recap-head">
+    <p class="kicker">Vue d’ensemble</p>
+    <h2>Trois formules,<br><i>sept univers.</i></h2>
+  </div>
+  <table class="recap-table">
+    <thead><tr><th></th><th class="c0"><span>I</span>Essentiel</th><th class="c1"><span>II</span>Signature</th><th class="c2"><span>III</span>Expérience<br><small>ou Premium</small></th></tr></thead>
+    <tbody><tr><th scope="row"><b>01</b>Anniversaire femme</th><td class="c0">25 000<small>FCFA</small></td><td class="c1">45 000<small>FCFA</small></td><td class="c2">70 000<small>FCFA</small></td></tr><tr><th scope="row"><b>02</b>Anniversaire homme</th><td class="c0">20 000<small>FCFA</small></td><td class="c1">35 000<small>FCFA</small></td><td class="c2">55 000<small>FCFA</small></td></tr><tr><th scope="row"><b>03</b>Anniversaire enfant</th><td class="c0">20 000<small>FCFA</small></td><td class="c1">30 000<small>FCFA</small></td><td class="c2">45 000<small>FCFA</small></td></tr><tr><th scope="row"><b>04</b>Solo</th><td class="c0">20 000<small>FCFA</small></td><td class="c1">30 000<small>FCFA</small></td><td class="c2">40 000<small>FCFA</small></td></tr><tr><th scope="row"><b>05</b>Couple</th><td class="c0">25 000<small>FCFA</small></td><td class="c1">45 000<small>FCFA</small></td><td class="c2">60 000<small>FCFA</small></td></tr><tr><th scope="row"><b>06</b>Grossesse</th><td class="c0">25 000<small>FCFA</small></td><td class="c1">50 000<small>FCFA</small></td><td class="c2">65 000<small>FCFA</small></td></tr><tr><th scope="row"><b>07</b>Famille</th><td class="c0">25 000<small>FCFA</small></td><td class="c1">35 000<small>FCFA</small></td><td class="c2">55 000<small>FCFA</small></td></tr></tbody>
+  </table>
+  <div class="recap-notes">
+    <p><b>Formule III</b> — appelée <i>Expérience</i> pour les anniversaires, <i>Premium</i> pour les autres séances.</p>
+    <p><b>Accompagnant</b> — anniversaire femme et homme : + 5 000 FCFA par personne.</p>
+    <p><b>Le détail</b> de chaque formule est présenté dans les pages suivantes.</p>
+  </div>
+  <footer class="foot"><span class="foot-logo">M.ESNO</span><span>Vue d’ensemble</span><span>02 / 10</span></footer>
+</section>
+<section class="page univers" id="anniv-femme">
+  <div class="u-top">
+    <div class="u-photo"><img src="photos/anniversaire-gateau.jpg" alt="" style="object-position:50% 35%"></div>
+    <div class="u-head">
+      <p class="u-num">01</p>
+      <div>
+        <p class="kicker">Univers 01 / 07</p>
+        <h2>Anniversaire <br><i>femme</i></h2>
+        <p class="tagline">Célébrer qui vous êtes, <i>en beauté.</i></p>
+      </div>
+    </div>
+  </div>
+  <div class="cards"><article class="card"><p class="tier"><span class="num">I</span>Essentiel</p><p class="price">25 000<span class="cur">FCFA</span></p><ul><li>15 photos</li><li>7 photos retouchées</li></ul></article><article class="card dark"><p class="tier"><span class="num">II</span>Signature</p><p class="price">45 000<span class="cur">FCFA</span></p><ul><li>15 photos</li><li>10 photos retouchées</li><li>2 tenues</li><li>Maquillage inclus</li><li>Décoration thématique</li><li>Backstage offert</li></ul></article><article class="card"><p class="tier"><span class="num">III</span>Expérience</p><p class="price">70 000<span class="cur">FCFA</span></p><ul><li>25 photos</li><li>15 photos retouchées</li><li>3 tenues</li><li>Maquillage inclus</li><li>Décoration thématique personnalisée</li><li>Backstage offert</li></ul></article></div>
+  <p class="extra"><span>+</span>Accompagnant : 5 000 FCFA par personne</p>
+  <footer class="foot"><span class="foot-logo">M.ESNO</span><span>Anniversaire femme</span><span>03 / 10</span></footer>
+</section>
+<section class="page univers" id="anniv-homme">
+  <div class="u-top">
+    <div class="u-photo"><img src="photos/mode.jpg" alt="" style="object-position:50% 30%"></div>
+    <div class="u-head">
+      <p class="u-num">02</p>
+      <div>
+        <p class="kicker">Univers 02 / 07</p>
+        <h2>Anniversaire <br><i>homme</i></h2>
+        <p class="tagline">Votre style, <i>votre année.</i></p>
+      </div>
+    </div>
+  </div>
+  <div class="cards"><article class="card"><p class="tier"><span class="num">I</span>Essentiel</p><p class="price">20 000<span class="cur">FCFA</span></p><ul><li>15 photos</li><li>4 photos retouchées</li><li>1 tenue</li></ul></article><article class="card dark"><p class="tier"><span class="num">II</span>Signature</p><p class="price">35 000<span class="cur">FCFA</span></p><ul><li>20 photos</li><li>7 photos retouchées</li><li>2 tenues</li><li>Mise en scène / décoration thématique</li><li>Backstage offert</li></ul></article><article class="card"><p class="tier"><span class="num">III</span>Expérience</p><p class="price">55 000<span class="cur">FCFA</span></p><ul><li>25 photos</li><li>10 photos retouchées</li><li>3 tenues</li><li>Décoration thématique personnalisée</li><li>Backstage offert</li></ul></article></div>
+  <p class="extra"><span>+</span>Accompagnant : 5 000 FCFA par personne</p>
+  <footer class="foot"><span class="foot-logo">M.ESNO</span><span>Anniversaire homme</span><span>04 / 10</span></footer>
+</section>
+<section class="page univers has-inset" id="anniv-enfant">
+  <div class="u-top">
+    <div class="u-photo"><img src="photos/enfant-sourire.jpg" alt="" style="object-position:50% 40%"></div>
+    <div class="u-head">
+      <p class="u-num">03</p><div class="u-inset"><img src="photos/enfant-cadeaux.jpg" alt="" style="object-position:40% 45%"></div>
+      <div>
+        <p class="kicker">Univers 03 / 07</p>
+        <h2>Anniversaire <br><i>enfant</i></h2>
+        <p class="tagline">Grandir, <i>en images.</i></p>
+      </div>
+    </div>
+  </div>
+  <div class="cards"><article class="card"><p class="tier"><span class="num">I</span>Essentiel</p><p class="price">20 000<span class="cur">FCFA</span></p><ul><li>15 photos</li><li>4 photos retouchées</li><li>1 tenue</li></ul></article><article class="card dark"><p class="tier"><span class="num">II</span>Signature</p><p class="price">30 000<span class="cur">FCFA</span></p><ul><li>20 photos</li><li>7 photos retouchées</li><li>2 tenues</li><li>Décoration thématique</li><li>Backstage offert</li></ul></article><article class="card"><p class="tier"><span class="num">III</span>Expérience</p><p class="price">45 000<span class="cur">FCFA</span></p><ul><li>25 photos</li><li>10 photos retouchées</li><li>3 tenues</li><li>Décoration thématique personnalisée</li><li>Backstage offert</li></ul></article></div>
+  
+  <footer class="foot"><span class="foot-logo">M.ESNO</span><span>Anniversaire enfant</span><span>05 / 10</span></footer>
+</section>
+<section class="page univers" id="solo">
+  <div class="u-top">
+    <div class="u-photo"><img src="photos/solo-miroir.jpg" alt="" style="object-position:50% 40%"></div>
+    <div class="u-head">
+      <p class="u-num">04</p>
+      <div>
+        <p class="kicker">Univers 04 / 07</p>
+        <h2>Solo <br><i>portrait</i></h2>
+        <p class="tagline">Vous, <i>tout simplement.</i></p>
+      </div>
+    </div>
+  </div>
+  <div class="cards"><article class="card"><p class="tier"><span class="num">I</span>Essentiel</p><p class="price">20 000<span class="cur">FCFA</span></p><ul><li>20 photos</li><li>4 photos retouchées</li></ul></article><article class="card dark"><p class="tier"><span class="num">II</span>Signature</p><p class="price">30 000<span class="cur">FCFA</span></p><ul><li>20 photos</li><li>8 photos retouchées</li><li>Backstage offert</li></ul></article><article class="card"><p class="tier"><span class="num">III</span>Premium</p><p class="price">40 000<span class="cur">FCFA</span></p><ul><li>25 photos</li><li>12 photos retouchées</li><li>2 tenues</li><li>Décoration</li><li>Backstage offert</li></ul></article></div>
+  
+  <footer class="foot"><span class="foot-logo">M.ESNO</span><span>Solo</span><span>06 / 10</span></footer>
+</section>
+<section class="page univers" id="couple">
+  <div class="u-top">
+    <div class="u-photo"><img src="photos/mariage-3.jpg" alt="" style="object-position:50% 30%"></div>
+    <div class="u-head">
+      <p class="u-num">05</p>
+      <div>
+        <p class="kicker">Univers 05 / 07</p>
+        <h2>Couple <br><i>à deux</i></h2>
+        <p class="tagline">Deux regards, <i>une histoire.</i></p>
+      </div>
+    </div>
+  </div>
+  <div class="cards"><article class="card"><p class="tier"><span class="num">I</span>Essentiel</p><p class="price">25 000<span class="cur">FCFA</span></p><ul><li>15 photos</li><li>5 photos retouchées</li></ul></article><article class="card dark"><p class="tier"><span class="num">II</span>Signature</p><p class="price">45 000<span class="cur">FCFA</span></p><ul><li>20 photos</li><li>8 photos retouchées</li><li>2 tenues</li><li>Maquillage inclus</li><li>Backstage offert</li></ul></article><article class="card"><p class="tier"><span class="num">III</span>Premium</p><p class="price">60 000<span class="cur">FCFA</span></p><ul><li>25 photos</li><li>12 photos retouchées</li><li>2 à 3 tenues</li><li>Maquillage inclus</li><li>Décoration</li><li>Backstage offert</li></ul></article></div>
+  
+  <footer class="foot"><span class="foot-logo">M.ESNO</span><span>Couple</span><span>07 / 10</span></footer>
+</section>
+<section class="page univers" id="grossesse">
+  <div class="u-top">
+    <div class="u-photo"><img src="photos/grossesse-1.jpg" alt="" style="object-position:50% 50%"></div>
+    <div class="u-head">
+      <p class="u-num">06</p>
+      <div>
+        <p class="kicker">Univers 06 / 07</p>
+        <h2>Grossesse <br><i>maternité</i></h2>
+        <p class="tagline">L’attente, <i>en douceur.</i></p>
+      </div>
+    </div>
+  </div>
+  <div class="cards"><article class="card"><p class="tier"><span class="num">I</span>Essentiel</p><p class="price">25 000<span class="cur">FCFA</span></p><ul><li>15 photos</li><li>5 photos retouchées</li></ul></article><article class="card dark"><p class="tier"><span class="num">II</span>Signature</p><p class="price">50 000<span class="cur">FCFA</span></p><ul><li>20 photos</li><li>8 photos retouchées</li><li>2 tenues</li><li>Maquillage inclus</li><li>Backstage offert</li></ul></article><article class="card"><p class="tier"><span class="num">III</span>Premium</p><p class="price">65 000<span class="cur">FCFA</span></p><ul><li>25 photos</li><li>12 photos retouchées</li><li>3 tenues</li><li>Maquillage inclus</li><li>Décoration</li><li>Backstage offert</li></ul></article></div>
+  
+  <footer class="foot"><span class="foot-logo">M.ESNO</span><span>Grossesse</span><span>08 / 10</span></footer>
+</section>
+<section class="page univers wide" id="famille">
+  <div class="u-top">
+    <div class="u-photo"><img src="photos/famille-studio.jpg" alt="" style="object-position:50% 28%"></div>
+    <div class="u-head">
+      <p class="u-num">07</p>
+      <div>
+        <p class="kicker">Univers 07 / 07</p>
+        <h2>Famille <br><i>ensemble</i></h2>
+        <p class="tagline">Ceux qui comptent, <i>réunis.</i></p>
+      </div>
+    </div>
+  </div>
+  <div class="cards"><article class="card"><p class="tier"><span class="num">I</span>Essentiel</p><p class="price">25 000<span class="cur">FCFA</span></p><ul><li>20 photos</li><li>5 photos retouchées</li></ul></article><article class="card dark"><p class="tier"><span class="num">II</span>Signature</p><p class="price">35 000<span class="cur">FCFA</span></p><ul><li>25 photos</li><li>10 photos retouchées</li><li>Backstage offert</li></ul></article><article class="card"><p class="tier"><span class="num">III</span>Premium</p><p class="price">55 000<span class="cur">FCFA</span></p><ul><li>30 photos</li><li>15 photos retouchées</li><li>2 tenues</li><li>Décoration</li><li>Backstage offert</li></ul></article></div>
+  
+  <footer class="foot"><span class="foot-logo">M.ESNO</span><span>Famille</span><span>09 / 10</span></footer>
+</section>
+<section class="page contact">
+  <div class="contact-photo"><img src="photos/grossesse-2.jpg" alt=""></div>
+  <div class="contact-body">
+    <p class="kicker">Réservation</p>
+    <h2>On crée quelque chose<br><i>qui vous ressemble.</i></h2>
+    <p class="contact-text">Présentez-moi votre projet. Nous définirons ensemble le lieu, l’ambiance et l’expérience qui correspondent à votre histoire.</p>
+    <div class="contact-lines">
+      <p><span>WhatsApp</span><b>+241 62 28 57 84</b></p>
+      <p><span>Studio</span><b>Libreville · Gabon</b></p>
+    </div>
+  </div>
+  <footer class="foot light"><span class="foot-logo">M.ESNO</span><span>L’émotion, dans chaque image.</span><span>10 / 10</span></footer>
+</section>
+</body>
+</html>
