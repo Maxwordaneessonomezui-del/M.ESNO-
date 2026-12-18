@@ -1,0 +1,4 @@
+# Netlify publie le nouveau site M.ESNO (dossier docs/).
+# Site statique : aucune étape de construction.
+[build]
+  publish = "docs"
