@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M.ESNO — Grille tarifaire (stories)</title>
+<style>
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal}
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal}
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-latin-600-normal.woff2) format("woff2");font-weight:600;font-style:normal}
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic}
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic}
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin-600-normal.woff2) format("woff2");font-weight:600}
+
+:root{--cream:#f4f0e9;--ink:#1b2020;--bronze:#a3804f;--muted:rgba(27,32,32,.62);--line:rgba(27,32,32,.16);
+  --serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#cfc9bf;font-family:var(--sans);color:var(--ink);display:flex;flex-wrap:wrap;gap:20px;padding:20px;justify-content:center}
+img{display:block;width:100%;height:100%;object-fit:cover}
+p,h1,h2,ul{margin:0}
+.story{width:540px;height:960px;position:relative;overflow:hidden;background:var(--cream);flex:none}
+.kicker{font:600 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase}
+.kicker.gold{color:var(--bronze)}
+.logo{font:600 19px/1 var(--serif);letter-spacing:.12em}
+
+/* zone utile : texte entre y=100 et y=850 (interface WhatsApp au-dessus et en dessous) */
+.s-top{position:absolute;top:104px;left:30px;right:30px;display:flex;justify-content:space-between;align-items:baseline;z-index:3}
+.s-top .kicker{color:var(--muted)}
+.s-top.light{color:var(--cream)}
+.s-top.light .kicker{color:rgba(244,240,233,.8)}
+
+/* couverture */
+.s-cover-photo{position:absolute;top:144px;left:30px;right:30px;height:420px;overflow:hidden}
+.s-cover-photo img{object-position:50% 40%}
+.s-cover-body{position:absolute;top:596px;left:30px;right:30px}
+.s-cover h1{margin-top:16px;font:500 62px/.98 var(--serif);letter-spacing:-.01em}
+.s-cover h1 i{font-weight:400;display:block}
+.s-cover .lead{margin-top:18px;font-size:15px;line-height:1.6;color:var(--muted);max-width:420px}
+.s-swipe{position:absolute;left:30px;right:30px;top:822px;padding-top:12px;border-top:1px solid var(--line);font:500 10px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+/* récap */
+.s-recap h2{position:absolute;top:150px;left:30px;right:30px;font:500 40px/1.04 var(--serif)}
+.s-recap h2 i{font-weight:400}
+.s-recap table{position:absolute;top:262px;left:30px;width:480px;border-collapse:collapse}
+.s-recap thead th{font:600 8.5px/1.35 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-align:right;padding:14px 10px 12px;vertical-align:bottom}
+.s-recap thead th span{display:block;font:italic 500 16px/1 var(--serif);letter-spacing:0;color:var(--bronze);margin-bottom:6px}
+.s-recap thead th:first-child{text-align:left;padding-left:0;width:172px}
+.s-recap thead th small{font:500 8px/1 var(--sans);letter-spacing:.16em;color:var(--muted)}
+.s-recap tbody th{text-align:left;font:500 17px/1.15 var(--serif);height:62px;padding:0}
+.s-recap td{text-align:right;font:500 16px/1 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 10px}
+.s-recap tbody tr{border-bottom:1px solid var(--line)}
+.s-recap tbody tr:first-child{border-top:1.5px solid var(--ink)}
+.s-recap .c1{background:var(--ink);color:var(--cream)}
+.s-recap tbody tr:not(:last-child) td.c1{border-bottom:1px solid rgba(244,240,233,.12)}
+.s-note{position:absolute;left:30px;right:30px;top:790px;font-size:12px;line-height:1.55;color:var(--muted)}
+.s-note b{color:var(--ink);font-weight:600}
+
+/* univers */
+.s-photo{position:absolute;top:0;left:0;right:0;height:452px;overflow:hidden}
+.s-shade{position:absolute;top:0;left:0;right:0;height:452px;background:
+  linear-gradient(180deg,rgba(15,18,18,.45) 0,rgba(15,18,18,0) 26%,rgba(15,18,18,0) 46%,rgba(15,18,18,.82) 100%)}
+.s-num{font:italic 400 34px/1 var(--serif);color:var(--cream)}
+.s-title{position:absolute;left:30px;right:30px;top:332px;color:var(--cream)}
+.s-title .kicker{color:rgba(244,240,233,.75)}
+.s-title h2{margin-top:10px;font:500 36px/1.05 var(--serif);letter-spacing:-.005em}
+.s-title h2 i{font-weight:400}
+.s-title .tagline{margin-top:8px;font:italic 400 14px/1.3 var(--serif);color:rgba(244,240,233,.8)}
+.s-rows{position:absolute;top:470px;left:30px;right:30px;display:flex;flex-direction:column;gap:8px}
+.s-row{padding:14px 18px 14px;border:1px solid var(--line);background:rgba(255,255,255,.32)}
+.s-row-top{display:flex;justify-content:space-between;align-items:baseline}
+.s-row .tier{display:flex;align-items:baseline;gap:8px;font:600 10.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.s-row .num{font:italic 500 15px/1 var(--serif);letter-spacing:0;color:var(--bronze)}
+.s-row .price{font:500 27px/1 var(--serif);white-space:nowrap}
+.s-row .price small{margin-left:6px;font:600 9px/1 var(--sans);letter-spacing:.2em;color:var(--muted)}
+.s-row .items{margin-top:9px;font-size:13.5px;line-height:1.5;color:var(--ink)}
+.s-row .items .sep{font-style:normal;color:var(--bronze);margin:0 4px 0 3px;font-weight:600}
+.s-row.dark{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.s-row.dark .price small{color:rgba(244,240,233,.55)}
+.s-extra{position:absolute;left:30px;right:30px;top:806px;font:500 12px/1 var(--sans);letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+.s-extra span{font:500 17px/1 var(--serif);color:var(--bronze)}
+.s-cta{position:absolute;left:30px;right:30px;top:820px;padding-top:11px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.with-extra .s-cta{top:828px;padding-top:9px}
+.s-cta span{font:600 9.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.s-cta b{font:500 15px/1 var(--serif)}
+
+/* réservation */
+.s-contact{background:var(--ink);color:var(--cream)}
+.s-contact .s-photo,.s-contact .s-shade{height:470px}
+.s-contact .s-shade{background:linear-gradient(180deg,rgba(15,18,18,.45) 0,rgba(15,18,18,0) 26%,rgba(15,18,18,0) 70%,rgba(27,32,32,1) 100%)}
+.s-contact-body{position:absolute;top:478px;left:30px;right:30px}
+.s-contact h2{font:500 36px/1.06 var(--serif)}
+.s-contact h2 i{font-weight:400}
+.s-contact .text{margin-top:16px;font-size:14px;line-height:1.65;color:rgba(244,240,233,.72)}
+.s-contact .lines{margin-top:26px;display:flex;flex-direction:column;gap:16px}
+.s-contact .lines p{padding-top:12px;border-top:1px solid rgba(244,240,233,.22);display:flex;justify-content:space-between;align-items:baseline}
+.s-contact .lines span{font:600 9.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:rgba(244,240,233,.55)}
+.s-contact .lines b{font:500 22px/1.1 var(--serif)}
+.s-contact .sign{margin-top:26px;font:italic 400 14px/1 var(--serif);color:var(--bronze)}
+
+/* corrections */
+.s-row .items span{white-space:nowrap}
+.s-row.dark .items{color:var(--cream)}
+.s-univers .s-shade{background:linear-gradient(180deg,rgba(15,18,18,.62) 0,rgba(15,18,18,.3) 14%,rgba(15,18,18,0) 32%,rgba(15,18,18,0) 46%,rgba(15,18,18,.82) 100%)}
+.s-top.light{text-shadow:0 1px 14px rgba(0,0,0,.35)}
+
+</style>
+</head>
+<body>
+
+<section class="story s-cover">
+  <header class="s-top"><span class="logo">M.ESNO</span><span class="kicker">Libreville · Gabon</span></header>
+  <div class="s-cover-photo"><img src="../duo.jpg" alt=""></div>
+  <div class="s-cover-body">
+    <p class="kicker gold">Séances photo</p>
+    <h1>Grille <i>tarifaire.</i></h1>
+    <p class="lead">Sept univers, trois formules pour chacun. Choisissez l’expérience qui vous ressemble.</p>
+  </div>
+  <p class="s-swipe">Anniversaire · Solo · Couple · Grossesse · Famille</p>
+</section>
+<section class="story s-recap">
+  <header class="s-top"><span class="logo">M.ESNO</span><span class="kicker">Vue d’ensemble</span></header>
+  <h2>Trois formules,<br><i>sept univers.</i></h2>
+  <table>
+    <thead><tr><th><small>Prix en FCFA</small></th><th class="c0"><span>I</span>Essentiel</th><th class="c1"><span>II</span>Signature</th><th class="c2"><span>III</span>Expérience<br>Premium</th></tr></thead>
+    <tbody><tr><th scope="row">Anniversaire femme</th><td class="c0">25 000</td><td class="c1">45 000</td><td class="c2">70 000</td></tr><tr><th scope="row">Anniversaire homme</th><td class="c0">20 000</td><td class="c1">35 000</td><td class="c2">55 000</td></tr><tr><th scope="row">Anniversaire enfant</th><td class="c0">20 000</td><td class="c1">30 000</td><td class="c2">45 000</td></tr><tr><th scope="row">Solo</th><td class="c0">20 000</td><td class="c1">30 000</td><td class="c2">40 000</td></tr><tr><th scope="row">Couple</th><td class="c0">25 000</td><td class="c1">45 000</td><td class="c2">60 000</td></tr><tr><th scope="row">Grossesse</th><td class="c0">25 000</td><td class="c1">50 000</td><td class="c2">65 000</td></tr><tr><th scope="row">Famille</th><td class="c0">25 000</td><td class="c1">35 000</td><td class="c2">55 000</td></tr></tbody>
+  </table>
+  <p class="s-note"><b>+ Accompagnant</b> (anniversaire femme &amp; homme) : 5 000 FCFA par personne</p>
+</section>
+<section class="story s-univers with-extra">
+  <div class="s-photo"><img src="photos/anniversaire-gateau.jpg" alt="" style="object-position:50% 30%"></div>
+  <div class="s-shade"></div>
+  <header class="s-top light"><span class="logo">M.ESNO</span><span class="s-num">01</span></header>
+  <div class="s-title">
+    <p class="kicker">Univers 01 / 07</p>
+    <h2>Anniversaire <i>femme</i></h2>
+    <p class="tagline">Célébrer qui vous êtes, <i>en beauté.</i></p>
+  </div>
+  <div class="s-rows"><article class="s-row"><div class="s-row-top"><p class="tier"><span class="num">I</span>Essentiel</p><p class="price">25 000<small>FCFA</small></p></div><p class="items"><span>15 photos&nbsp;<i class="sep">·</i></span> <span>7 photos retouchées</span></p></article><article class="s-row dark"><div class="s-row-top"><p class="tier"><span class="num">II</span>Signature</p><p class="price">45 000<small>FCFA</small></p></div><p class="items"><span>15 photos&nbsp;<i class="sep">·</i></span> <span>10 photos retouchées&nbsp;<i class="sep">·</i></span> <span>2 tenues&nbsp;<i class="sep">·</i></span> <span>Maquillage inclus&nbsp;<i class="sep">·</i></span> <span>Décoration thématique&nbsp;<i class="sep">·</i></span> <span>Backstage offert</span></p></article><article class="s-row"><div class="s-row-top"><p class="tier"><span class="num">III</span>Expérience</p><p class="price">70 000<small>FCFA</small></p></div><p class="items"><span>25 photos&nbsp;<i class="sep">·</i></span> <span>15 photos retouchées&nbsp;<i class="sep">·</i></span> <span>3 tenues&nbsp;<i class="sep">·</i></span> <span>Maquillage inclus&nbsp;<i class="sep">·</i></span> <span>Décoration thématique personnalisée&nbsp;<i class="sep">·</i></span> <span>Backstage offert</span></p></article></div>
+  <p class="s-extra"><span>+</span>Accompagnant : 5 000 FCFA par personne</p>
+  <p class="s-cta"><span>Réservation WhatsApp</span><b>+241 62 28 57 84</b></p>
+</section>
+<section class="story s-univers with-extra">
+  <div class="s-photo"><img src="../mode.jpg" alt="" style="object-position:50% 4%"></div>
+  <div class="s-shade"></div>
+  <header class="s-top light"><span class="logo">M.ESNO</span><span class="s-num">02</span></header>
+  <div class="s-title">
+    <p class="kicker">Univers 02 / 07</p>
+    <h2>Anniversaire <i>homme</i></h2>
+    <p class="tagline">Votre style, <i>votre année.</i></p>
+  </div>
+  <div class="s-rows"><article class="s-row"><div class="s-row-top"><p class="tier"><span class="num">I</span>Essentiel</p><p class="price">20 000<small>FCFA</small></p></div><p class="items"><span>15 photos&nbsp;<i class="sep">·</i></span> <span>4 photos retouchées&nbsp;<i class="sep">·</i></span> <span>1 tenue</span></p></article><article class="s-row dark"><div class="s-row-top"><p class="tier"><span class="num">II</span>Signature</p><p class="price">35 000<small>FCFA</small></p></div><p class="items"><span>20 photos&nbsp;<i class="sep">·</i></span> <span>7 photos retouchées&nbsp;<i class="sep">·</i></span> <span>2 tenues&nbsp;<i class="sep">·</i></span> <span>Mise en scène / décoration thématique&nbsp;<i class="sep">·</i></span> <span>Backstage offert</span></p></article><article class="s-row"><div class="s-row-top"><p class="tier"><span class="num">III</span>Expérience</p><p class="price">55 000<small>FCFA</small></p></div><p class="items"><span>25 photos&nbsp;<i class="sep">·</i></span> <span>10 photos retouchées&nbsp;<i class="sep">·</i></span> <span>3 tenues&nbsp;<i class="sep">·</i></span> <span>Décoration thématique personnalisée&nbsp;<i class="sep">·</i></span> <span>Backstage offert</span></p></article></div>
+  <p class="s-extra"><span>+</span>Accompagnant : 5 000 FCFA par personne</p>
+  <p class="s-cta"><span>Réservation WhatsApp</span><b>+241 62 28 57 84</b></p>
+</section>
+<section class="story s-univers">
+  <div class="s-photo"><img src="photos/enfant-sourire.jpg" alt="" style="object-position:50% 26%"></div>
+  <div class="s-shade"></div>
+  <header class="s-top light"><span class="logo">M.ESNO</span><span class="s-num">03</span></header>
+  <div class="s-title">
+    <p class="kicker">Univers 03 / 07</p>
+    <h2>Anniversaire <i>enfant</i></h2>
+    <p class="tagline">Grandir, <i>en images.</i></p>
+  </div>
+  <div class="s-rows"><article class="s-row"><div class="s-row-top"><p class="tier"><span class="num">I</span>Essentiel</p><p class="price">20 000<small>FCFA</small></p></div><p class="items"><span>15 photos&nbsp;<i class="sep">·</i></span> <span>4 photos retouchées&nbsp;<i class="sep">·</i></span> <span>1 tenue</span></p></article><article class="s-row dark"><div class="s-row-top"><p class="tier"><span class="num">II</span>Signature</p><p class="price">30 000<small>FCFA</small></p></div><p class="items"><span>20 photos&nbsp;<i class="sep">·</i></span> <span>7 photos retouchées&nbsp;<i class="sep">·</i></span> <span>2 tenues&nbsp;<i class="sep">·</i></span> <span>Décoration thématique&nbsp;<i class="sep">·</i></span> <span>Backstage offert</span></p></article><article class="s-row"><div class="s-row-top"><p class="tier"><span class="num">III</span>Expérience</p><p class="price">45 000<small>FCFA</small></p></div><p class="items"><span>25 photos&nbsp;<i class="sep">·</i></span> <span>10 photos retouchées&nbsp;<i class="sep">·</i></span> <span>3 tenues&nbsp;<i class="sep">·</i></span> <span>Décoration thématique personnalisée&nbsp;<i class="sep">·</i></span> <span>Backstage offert</span></p></article></div>
+  
+  <p class="s-cta"><span>Réservation WhatsApp</span><b>+241 62 28 57 84</b></p>
+</section>
+<section class="story s-univers">
+  <div class="s-photo"><img src="photos/solo-miroir.jpg" alt="" style="object-position:50% 36%"></div>
+  <div class="s-shade"></div>
+  <header class="s-top light"><span class="logo">M.ESNO</span><span class="s-num">04</span></header>
+  <div class="s-title">
+    <p class="kicker">Univers 04 / 07</p>
+    <h2>Solo <i>portrait</i></h2>
+    <p class="tagline">Vous, <i>tout simplement.</i></p>
+  </div>
+  <div class="s-rows"><article class="s-row"><div class="s-row-top"><p class="tier"><span class="num">I</span>Essentiel</p><p class="price">20 000<small>FCFA</small></p></div><p class="items"><span>20 photos&nbsp;<i class="sep">·</i></span> <span>4 photos retouchées</span></p></article><article class="s-row dark"><div class="s-row-top"><p class="tier"><span class="num">II</span>Signature</p><p class="price">30 000<small>FCFA</small></p></div><p class="items"><span>20 photos&nbsp;<i class="sep">·</i></span> <span>8 photos retouchées&nbsp;<i class="sep">·</i></span> <span>Backstage offert</span></p></article><article class="s-row"><div class="s-row-top"><p class="tier"><span class="num">III</span>Premium</p><p class="price">40 000<small>FCFA</small></p></div><p class="items"><span>25 photos&nbsp;<i class="sep">·</i></span> <span>12 photos retouchées&nbsp;<i class="sep">·</i></span> <span>2 tenues&nbsp;<i class="sep">·</i></span> <span>Décoration&nbsp;<i class="sep">·</i></span> <span>Backstage offert</span></p></article></div>
+  
+  <p class="s-cta"><span>Réservation WhatsApp</span><b>+241 62 28 57 84</b></p>
+</section>
+<section class="story s-univers">
+  <div class="s-photo"><img src="../mariage-3.jpg" alt="" style="object-position:50% 22%"></div>
+  <div class="s-shade"></div>
+  <header class="s-top light"><span class="logo">M.ESNO</span><span class="s-num">05</span></header>
+  <div class="s-title">
+    <p class="kicker">Univers 05 / 07</p>
+    <h2>Couple <i>à deux</i></h2>
+    <p class="tagline">Deux regards, <i>une histoire.</i></p>
+  </div>
+  <div class="s-rows"><article class="s-row"><div class="s-row-top"><p class="tier"><span class="num">I</span>Essentiel</p><p class="price">25 000<small>FCFA</small></p></div><p class="items"><span>15 photos&nbsp;<i class="sep">·</i></span> <span>5 photos retouchées</span></p></article><article class="s-row dark"><div class="s-row-top"><p class="tier"><span class="num">II</span>Signature</p><p class="price">45 000<small>FCFA</small></p></div><p class="items"><span>20 photos&nbsp;<i class="sep">·</i></span> <span>8 photos retouchées&nbsp;<i class="sep">·</i></span> <span>2 tenues&nbsp;<i class="sep">·</i></span> <span>Maquillage inclus&nbsp;<i class="sep">·</i></span> <span>Backstage offert</span></p></article><article class="s-row"><div class="s-row-top"><p class="tier"><span class="num">III</span>Premium</p><p class="price">60 000<small>FCFA</small></p></div><p class="items"><span>25 photos&nbsp;<i class="sep">·</i></span> <span>12 photos retouchées&nbsp;<i class="sep">·</i></span> <span>2 à 3 tenues&nbsp;<i class="sep">·</i></span> <span>Maquillage inclus&nbsp;<i class="sep">·</i></span> <span>Décoration&nbsp;<i class="sep">·</i></span> <span>Backstage offert</span></p></article></div>
+  
+  <p class="s-cta"><span>Réservation WhatsApp</span><b>+241 62 28 57 84</b></p>
+</section>
+<section class="story s-univers">
+  <div class="s-photo"><img src="../grossesse-1.jpg" alt="" style="object-position:50% 50%"></div>
+  <div class="s-shade"></div>
+  <header class="s-top light"><span class="logo">M.ESNO</span><span class="s-num">06</span></header>
+  <div class="s-title">
+    <p class="kicker">Univers 06 / 07</p>
+    <h2>Grossesse <i>maternité</i></h2>
+    <p class="tagline">L’attente, <i>en douceur.</i></p>
+  </div>
+  <div class="s-rows"><article class="s-row"><div class="s-row-top"><p class="tier"><span class="num">I</span>Essentiel</p><p class="price">25 000<small>FCFA</small></p></div><p class="items"><span>15 photos&nbsp;<i class="sep">·</i></span> <span>5 photos retouchées</span></p></article><article class="s-row dark"><div class="s-row-top"><p class="tier"><span class="num">II</span>Signature</p><p class="price">50 000<small>FCFA</small></p></div><p class="items"><span>20 photos&nbsp;<i class="sep">·</i></span> <span>8 photos retouchées&nbsp;<i class="sep">·</i></span> <span>2 tenues&nbsp;<i class="sep">·</i></span> <span>Maquillage inclus&nbsp;<i class="sep">·</i></span> <span>Backstage offert</span></p></article><article class="s-row"><div class="s-row-top"><p class="tier"><span class="num">III</span>Premium</p><p class="price">65 000<small>FCFA</small></p></div><p class="items"><span>25 photos&nbsp;<i class="sep">·</i></span> <span>12 photos retouchées&nbsp;<i class="sep">·</i></span> <span>3 tenues&nbsp;<i class="sep">·</i></span> <span>Maquillage inclus&nbsp;<i class="sep">·</i></span> <span>Décoration&nbsp;<i class="sep">·</i></span> <span>Backstage offert</span></p></article></div>
+  
+  <p class="s-cta"><span>Réservation WhatsApp</span><b>+241 62 28 57 84</b></p>
+</section>
+<section class="story s-univers">
+  <div class="s-photo"><img src="photos/famille-studio.jpg" alt="" style="object-position:50% 30%"></div>
+  <div class="s-shade"></div>
+  <header class="s-top light"><span class="logo">M.ESNO</span><span class="s-num">07</span></header>
+  <div class="s-title">
+    <p class="kicker">Univers 07 / 07</p>
+    <h2>Famille <i>ensemble</i></h2>
+    <p class="tagline">Ceux qui comptent, <i>réunis.</i></p>
+  </div>
+  <div class="s-rows"><article class="s-row"><div class="s-row-top"><p class="tier"><span class="num">I</span>Essentiel</p><p class="price">25 000<small>FCFA</small></p></div><p class="items"><span>20 photos&nbsp;<i class="sep">·</i></span> <span>5 photos retouchées</span></p></article><article class="s-row dark"><div class="s-row-top"><p class="tier"><span class="num">II</span>Signature</p><p class="price">35 000<small>FCFA</small></p></div><p class="items"><span>25 photos&nbsp;<i class="sep">·</i></span> <span>10 photos retouchées&nbsp;<i class="sep">·</i></span> <span>Backstage offert</span></p></article><article class="s-row"><div class="s-row-top"><p class="tier"><span class="num">III</span>Premium</p><p class="price">55 000<small>FCFA</small></p></div><p class="items"><span>30 photos&nbsp;<i class="sep">·</i></span> <span>15 photos retouchées&nbsp;<i class="sep">·</i></span> <span>2 tenues&nbsp;<i class="sep">·</i></span> <span>Décoration&nbsp;<i class="sep">·</i></span> <span>Backstage offert</span></p></article></div>
+  
+  <p class="s-cta"><span>Réservation WhatsApp</span><b>+241 62 28 57 84</b></p>
+</section>
+<section class="story s-contact">
+  <div class="s-photo"><img src="../grossesse-2.jpg" alt="" style="object-position:50% 22%"></div>
+  <div class="s-shade"></div>
+  <header class="s-top light"><span class="logo">M.ESNO</span><span class="kicker">Réservation</span></header>
+  <div class="s-contact-body">
+    <h2>On crée quelque chose<br><i>qui vous ressemble.</i></h2>
+    <p class="text">Présentez-moi votre projet. Nous définirons ensemble le lieu, l’ambiance et l’expérience qui correspondent à votre histoire.</p>
+    <div class="lines">
+      <p><span>WhatsApp</span><b>+241 62 28 57 84</b></p>
+      <p><span>Studio</span><b>Libreville · Gabon</b></p>
+    </div>
+    <p class="sign">L’émotion, dans chaque image.</p>
+  </div>
+</section>
+</body>
+</html>
