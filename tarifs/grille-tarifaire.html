@@ -126,6 +126,19 @@ i{font-style:italic}
 .contact-lines span{display:block;font:600 6.4pt/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:rgba(244,240,233,.55);margin-bottom:3mm}
 .contact-lines b{font:500 15pt/1.2 var(--serif)}
 
+/* photo secondaire (anniversaire enfant) */
+.has-inset .u-num{right:auto;left:12mm}
+.u-inset{position:absolute;top:14mm;right:14mm;width:44mm;height:60mm;overflow:hidden}
+
+/* variante photo paysage pleine largeur (famille) */
+.univers.wide .u-top{height:176mm;grid-template-columns:1fr;grid-template-rows:128mm 1fr}
+.wide .u-photo{height:128mm}
+.wide .u-head{padding:10mm 14mm 0;flex-direction:row;justify-content:space-between;align-items:flex-end}
+.wide h2 br{display:none}
+.wide .tagline{margin-top:4mm}
+.wide .u-num{order:2;position:static;font-size:50pt;line-height:.9}
+.wide .cards{top:184mm;height:84mm}
+
 </style>
 </head>
 <body>
@@ -161,12 +174,12 @@ i{font-style:italic}
 </section>
 <section class="page univers" id="anniv-femme">
   <div class="u-top">
-    <div class="u-photo"><img src="../portrait-femme.jpg" alt="" style="object-position:50% 18%"></div>
+    <div class="u-photo"><img src="photos/anniversaire-gateau.jpg" alt="" style="object-position:50% 35%"></div>
     <div class="u-head">
       <p class="u-num">01</p>
       <div>
         <p class="kicker">Univers 01 / 07</p>
-        <h2>Anniversaire<br><i>femme</i></h2>
+        <h2>Anniversaire <br><i>femme</i></h2>
         <p class="tagline">Célébrer qui vous êtes, <i>en beauté.</i></p>
       </div>
     </div>
@@ -182,7 +195,7 @@ i{font-style:italic}
       <p class="u-num">02</p>
       <div>
         <p class="kicker">Univers 02 / 07</p>
-        <h2>Anniversaire<br><i>homme</i></h2>
+        <h2>Anniversaire <br><i>homme</i></h2>
         <p class="tagline">Votre style, <i>votre année.</i></p>
       </div>
     </div>
@@ -191,14 +204,14 @@ i{font-style:italic}
   <p class="extra"><span>+</span>Accompagnant : 5 000 FCFA par personne</p>
   <footer class="foot"><span class="foot-logo">M.ESNO</span><span>Anniversaire homme</span><span>04 / 10</span></footer>
 </section>
-<section class="page univers" id="anniv-enfant">
+<section class="page univers has-inset" id="anniv-enfant">
   <div class="u-top">
-    <div class="u-photo"><img src="../anniversaire-enfant.jpg" alt="" style="object-position:50% 40%;transform:scale(1.09)"></div>
+    <div class="u-photo"><img src="photos/enfant-sourire.jpg" alt="" style="object-position:50% 40%"></div>
     <div class="u-head">
-      <p class="u-num">03</p>
+      <p class="u-num">03</p><div class="u-inset"><img src="photos/enfant-cadeaux.jpg" alt="" style="object-position:40% 45%"></div>
       <div>
         <p class="kicker">Univers 03 / 07</p>
-        <h2>Anniversaire<br><i>enfant</i></h2>
+        <h2>Anniversaire <br><i>enfant</i></h2>
         <p class="tagline">Grandir, <i>en images.</i></p>
       </div>
     </div>
@@ -209,12 +222,12 @@ i{font-style:italic}
 </section>
 <section class="page univers" id="solo">
   <div class="u-top">
-    <div class="u-photo"><img src="../portrait-homme.jpg" alt="" style="object-position:50% 25%"></div>
+    <div class="u-photo"><img src="photos/solo-miroir.jpg" alt="" style="object-position:50% 40%"></div>
     <div class="u-head">
       <p class="u-num">04</p>
       <div>
         <p class="kicker">Univers 04 / 07</p>
-        <h2>Solo<br><i>portrait</i></h2>
+        <h2>Solo <br><i>portrait</i></h2>
         <p class="tagline">Vous, <i>tout simplement.</i></p>
       </div>
     </div>
@@ -230,7 +243,7 @@ i{font-style:italic}
       <p class="u-num">05</p>
       <div>
         <p class="kicker">Univers 05 / 07</p>
-        <h2>Couple<br><i>à deux</i></h2>
+        <h2>Couple <br><i>à deux</i></h2>
         <p class="tagline">Deux regards, <i>une histoire.</i></p>
       </div>
     </div>
@@ -246,7 +259,7 @@ i{font-style:italic}
       <p class="u-num">06</p>
       <div>
         <p class="kicker">Univers 06 / 07</p>
-        <h2>Grossesse<br><i>maternité</i></h2>
+        <h2>Grossesse <br><i>maternité</i></h2>
         <p class="tagline">L’attente, <i>en douceur.</i></p>
       </div>
     </div>
@@ -255,14 +268,14 @@ i{font-style:italic}
   
   <footer class="foot"><span class="foot-logo">M.ESNO</span><span>Grossesse</span><span>08 / 10</span></footer>
 </section>
-<section class="page univers" id="famille">
+<section class="page univers wide" id="famille">
   <div class="u-top">
-    <div class="u-photo"><img src="../famille.jpg" alt="" style="object-position:50% 45%"></div>
+    <div class="u-photo"><img src="photos/famille-studio.jpg" alt="" style="object-position:50% 28%"></div>
     <div class="u-head">
       <p class="u-num">07</p>
       <div>
         <p class="kicker">Univers 07 / 07</p>
-        <h2>Famille<br><i>ensemble</i></h2>
+        <h2>Famille <br><i>ensemble</i></h2>
         <p class="tagline">Ceux qui comptent, <i>réunis.</i></p>
       </div>
     </div>
